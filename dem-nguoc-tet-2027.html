@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đếm ngược Tết Đinh Mùi 2027</title>
+<meta name="claude:search" content="Trang đếm ngược đến Tết Nguyên Đán Đinh Mùi 2027 (mùng 1 Tết rơi vào thứ Bảy, 6/2/2027 dương lịch). Hiển thị số ngày, giờ, phút, giây còn lại trên nền đỏ - vàng truyền thống với hoa mai, hoa đào, đèn lồng trang trí. Giống một thiệp chúc Tết điện tử hoặc trang đếm ngược sự kiện.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  /* design tokens — red/gold lunar new year palette, layout: centered hero + 4 countdown tiles + footer */
+  :root{
+    --bg-deep:#7a0c18;
+    --bg-deep-2:#4d0510;
+    --gold:#e8b94d;
+    --gold-soft:#f3d98a;
+    --cream:#fff6e4;
+    --ink:#2a0a0d;
+    --card-bg:rgba(255,246,228,0.08);
+    --card-border:rgba(232,185,77,0.55);
+    --font-display:'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body:'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% -10%, #9c1626 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 110%, #9c1626 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
+    color:var(--cream);
+    font-family:var(--font-body);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow-x:hidden;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== decorative canvas backdrop: drifting apricot-blossom petals ===== -->
+<style>
+  #petal-field{position:fixed;inset:0;pointer-events:none;z-index:0}
+</style>
+<canvas id="petal-field"></canvas>
+
+<!-- ===== corner blossom branches (inline SVG, original linework) ===== -->
+<style>
+  .branch{position:fixed;width:clamp(140px,22vw,260px);height:auto;opacity:0.9;z-index:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35))}
+  .branch--tl{top:-18px;left:-18px;transform:scaleX(1)}
+  .branch--br{bottom:-18px;right:-18px;transform:scale(-1,-1)}
+  @media (max-width:520px){.branch{width:120px}}
+</style>
+<svg class="branch branch--tl" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 20 C 40 10, 70 40, 95 60 C 120 80, 140 70, 165 95" stroke="#5a2a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 32 C 75 20, 95 18, 110 28" stroke="#5a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#f3d98a" stroke="#e8b94d" stroke-width="1.5">
+    <circle cx="30" cy="22" r="9"/><circle cx="52" cy="40" r="7"/><circle cx="80" cy="55" r="10"/>
+    <circle cx="108" cy="72" r="7"/><circle cx="132" cy="80" r="9"/><circle cx="158" cy="98" r="7"/>
+  </g>
+  <g fill="#c8102e"><circle cx="30" cy="22" r="2.5"/><circle cx="52" cy="40" r="2"/><circle cx="80" cy="55" r="2.5"/><circle cx="108" cy="72" r="2"/><circle cx="132" cy="80" r="2.5"/><circle cx="158" cy="98" r="2"/></g>
+</svg>
+<svg class="branch branch--br" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 20 C 40 10, 70 40, 95 60 C 120 80, 140 70, 165 95" stroke="#5a2a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 32 C 75 20, 95 18, 110 28" stroke="#5a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#f3d98a" stroke="#e8b94d" stroke-width="1.5">
+    <circle cx="30" cy="22" r="9"/><circle cx="52" cy="40" r="7"/><circle cx="80" cy="55" r="10"/>
+    <circle cx="108" cy="72" r="7"/><circle cx="132" cy="80" r="9"/><circle cx="158" cy="98" r="7"/>
+  </g>
+  <g fill="#c8102e"><circle cx="30" cy="22" r="2.5"/><circle cx="52" cy="40" r="2"/><circle cx="80" cy="55" r="2.5"/><circle cx="108" cy="72" r="2"/><circle cx="132" cy="80" r="2.5"/><circle cx="158" cy="98" r="2"/></g>
+</svg>
+
+<!-- ===== hero: title + target date ===== -->
+<style>
+  .hero{position:relative;z-index:1;width:100%;max-width:780px;padding:56px 24px 8px;text-align:center}
+  .hero__eyebrow{
+    font-family:var(--font-body);font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+    font-size:.72rem;color:var(--gold-soft);opacity:.9;margin:0 0 14px;
+  }
+  .hero__title{
+    font-family:var(--font-display);font-weight:700;font-style:normal;
+    font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:0 0 10px;color:var(--cream);
+    text-wrap:balance;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+  }
+  .hero__title em{font-style:italic;color:var(--gold)}
+  .hero__sub{
+    font-family:var(--font-body);font-size:clamp(.95rem,2.4vw,1.15rem);color:var(--gold-soft);
+    margin:0 0 4px;font-weight:500;
+  }
+  .hero__date{
+    font-family:var(--font-body);font-size:.9rem;color:rgba(255,246,228,.75);margin:0;
+  }
+</style>
+<header class="hero">
+  <p class="hero__eyebrow">Xuân Đinh Mùi</p>
+  <h1 class="hero__title">Đếm ngược đến <em>Tết 2027</em></h1>
+  <p class="hero__sub">Mùng Một Tết Nguyên Đán · Thứ Bảy, 06/02/2027</p>
+  <p class="hero__date" id="today-line">Hôm nay</p>
+</header>
+
+<!-- ===== countdown tiles ===== -->
+<style>
+  .countdown{
+    position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    width:100%;max-width:780px;padding:28px 24px 8px;
+  }
+  @media (max-width:560px){.countdown{grid-template-columns:repeat(2,1fr);gap:14px}}
+  .tile{
+    background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;
+    padding:20px 8px 16px;text-align:center;backdrop-filter:blur(6px);
+    box-shadow:0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .tile__num{
+    font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums;
+    font-size:clamp(2.2rem,8vw,3.4rem);color:var(--gold);line-height:1;display:block;
+  }
+  .tile__label{
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);
+    font-weight:600;margin-top:8px;display:block;
+  }
+</style>
+<section class="countdown" aria-label="Thời gian còn lại đến Tết 2027">
+  <div class="tile"><span class="tile__num" id="d">00</span><span class="tile__label">Ngày</span></div>
+  <div class="tile"><span class="tile__num" id="h">00</span><span class="tile__label">Giờ</span></div>
+  <div class="tile"><span class="tile__num" id="m">00</span><span class="tile__label">Phút</span></div>
+  <div class="tile"><span class="tile__num" id="s">00</span><span class="tile__label">Giây</span></div>
+</section>
+
+<!-- ===== status line + lucky message ===== -->
+<style>
+  .status{
+    position:relative;z-index:1;width:100%;max-width:780px;padding:18px 24px 64px;text-align:center;
+  }
+  .status__msg{
+    font-family:var(--font-display);font-style:italic;font-size:clamp(1.05rem,2.6vw,1.3rem);
+    color:var(--gold-soft);margin:0 0 6px;
+  }
+  .status__done{
+    display:none;font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);
+    color:var(--gold);margin:0;
+  }
+</style>
+<section class="status">
+  <p class="status__msg" id="countdown-msg">An khang thịnh vượng · Vạn sự như ý</p>
+  <p class="status__done" id="done-msg">🎆 Chúc Mừng Năm Mới 2027 🎆</p>
+</section>
+
+<!-- ===== footer ===== -->
+<style>
+  footer{
+    position:relative;z-index:1;width:100%;padding:18px 24px calc(22px + env(safe-area-inset-bottom));
+    text-align:center;font-size:.78rem;color:rgba(255,246,228,.55);
+    border-top:1px solid rgba(232,185,77,.25);margin-top:auto;
+  }
+  footer strong{color:var(--gold-soft);font-weight:600}
+</style>
+<footer>&copy; 2026 Powered by <strong>leminhtuan</strong></footer>
+
+<script>
+(function(){
+  // Target: 00:00:00, 6 Feb 2027, Vietnam time (UTC+7) — Mùng 1 Tết Đinh Mùi
+  var target = new Date("2027-02-06T00:00:00+07:00").getTime();
+
+  var elD = document.getElementById('d');
+  var elH = document.getElementById('h');
+  var elM = document.getElementById('m');
+  var elS = document.getElementById('s');
+  var elToday = document.getElementById('today-line');
+  var elMsg = document.getElementById('countdown-msg');
+  var elDone = document.getElementById('done-msg');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function renderToday(){
+    try{
+      var now = new Date();
+      var fmt = new Intl.DateTimeFormat('vi-VN', { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
+      elToday.textContent = 'Hôm nay: ' + fmt.format(now);
+    }catch(e){ elToday.textContent = ''; }
+  }
+
+  function tick(){
+    var now = Date.now();
+    var diff = target - now;
+    if (diff <= 0){
+      elD.textContent = '00'; elH.textContent='00'; elM.textContent='00'; elS.textContent='00';
+      elMsg.style.display = 'none';
+      elDone.style.display = 'block';
+      return;
+    }
+    var totalSec = Math.floor(diff/1000);
+    var days = Math.floor(totalSec / 86400);
+    var hours = Math.floor((totalSec % 86400)/3600);
+    var mins = Math.floor((totalSec % 3600)/60);
+    var secs = totalSec % 60;
+    elD.textContent = pad(days);
+    elH.textContent = pad(hours);
+    elM.textContent = pad(mins);
+    elS.textContent = pad(secs);
+  }
+
+  renderToday();
+  tick();
+  setInterval(tick, 1000);
+  setInterval(renderToday, 60000);
+})();
+</script>
+
+<!-- ===== petal canvas animation ===== -->
+<script>
+(function(){
+  var canvas = document.getElementById('petal-field');
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var petals = [];
+  var W=0,H=0;
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function makePetal(){
+    return {
+      x: Math.random()*W,
+      y: Math.random()*-H,
+      r: 4 + Math.random()*5,
+      speed: 0.4 + Math.random()*0.8,
+      drift: (Math.random()-0.5)*0.6,
+      spin: Math.random()*Math.PI*2,
+      spinSpeed: (Math.random()-0.5)*0.03,
+      hue: Math.random() < 0.5 ? '#f3d98a' : '#e8b94d'
+    };
+  }
+  var count = Math.min(36, Math.floor(W/32));
+  for (var i=0;i<count;i++){ var p = makePetal(); p.y = Math.random()*H; petals.push(p); }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for (var i=0;i<petals.length;i++){
+      var p = petals[i];
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.spin);
+      ctx.fillStyle = p.hue;
+      ctx.globalAlpha = 0.65;
+      ctx.beginPath();
+      ctx.ellipse(0,0,p.r,p.r*0.6,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+      if (!reduced){
+        p.y += p.speed;
+        p.x += p.drift;
+        p.spin += p.spinSpeed;
+        if (p.y > H+10){ p.y = -10; p.x = Math.random()*W; }
+      }
+    }
+    if (!reduced) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>
